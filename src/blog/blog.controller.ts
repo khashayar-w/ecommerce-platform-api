@@ -10,13 +10,14 @@ import {
 } from '@nestjs/common';
 import { BlogDto } from './dtos/blog.dto';
 import { BlogService } from './blog.service';
+import { BlogQueryDto } from './dtos/blog-query.dto';
 
 @Controller('blog')
 export class BlogController {
   constructor(private readonly blogService: BlogService) {}
   @Get()
-  findAll(@Query() queryParams) {
-    return this.blogService.findAll();
+  findAll(@Query() queryParams: BlogQueryDto) {
+    return this.blogService.findAll(queryParams);
   }
   @Get(':id')
   findOne(@Param('id') id: string) {
