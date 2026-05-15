@@ -12,7 +12,7 @@ export class BlogService {
     @InjectModel(Blog.name) private readonly blogModel: Model<Blog>,
   ) {}
 
-  async findAll(queryParams: BlogQueryDto) {
+  async findAll(queryParams: BlogQueryDto, selectObject: any = { __v: 0 }) {
     const { limit = 5, page = 1, title = '', sort } = queryParams;
     const query: any = {};
     if (title) {
@@ -24,13 +24,17 @@ export class BlogService {
       .find(query)
       .skip(page - 1)
       .sort(sortObject)
+      .select(selectObject)
       .limit(limit)
       .exec();
     const count = await this.blogModel.countDocuments();
     return { count, blogs };
   }
-  async findOne(id: string) {
-    const blog = await this.blogModel.findOne({ _id: id }).exec();
+  async findOne(id: string, selectObject: any = { __v: 0 }) {
+    const blog = await this.blogModel
+      .findOne({ _id: id })
+      .select(selectObject)
+      .exec();
     if (blog) {
       return blog;
     } else {
@@ -44,14 +48,14 @@ export class BlogService {
   }
 
   async updateBlog(id: string, body: BlogDto) {
-    const blog = await this.findOne(id);
+    const blog = await this.findOne(id, { title: 1, content: 1 });
     blog.title = body.title;
     blog.content = body.content;
     await blog.save();
     return blog;
   }
   async deleteBlog(id: string) {
-    const blog = await this.findOne(id);
+    const blog = await this.findOne(id, { __id: 1 });
     await blog.deleteOne();
   }
 }
