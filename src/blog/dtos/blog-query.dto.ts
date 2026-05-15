@@ -1,19 +1,7 @@
-import { IsOptional, IsPositive, IsString } from 'class-validator';
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-
-export class BlogQueryDto {
-  @ApiPropertyOptional({ type: Number, description: 'Page number' })
-  @IsOptional()
-  @IsPositive()
-  page: number;
-
-  @ApiPropertyOptional({ type: Number, description: 'Items per page' })
-  @IsOptional()
-  @IsPositive()
-  limit: number;
-
-  @ApiPropertyOptional({ type: String, description: 'Filter by blog title' })
-  @IsOptional()
-  @IsString()
-  title: string;
+import { GeneralQueryDto } from 'src/shared/dtos/general-query.dto';
+export enum Sort {
+  Title = 'title',
+  CreatedAt = 'createdAt',
+  UpdatedAt = 'updatedAt',
 }
+export class BlogQueryDto extends GeneralQueryDto {}
