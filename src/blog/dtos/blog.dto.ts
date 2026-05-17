@@ -3,7 +3,7 @@ import { IsNotEmpty, IsString } from 'class-validator';
 
 export class BlogDto {
   @ApiProperty({
-    example: 'test title',
+    example: 'title',
     description: 'The title of the blog post',
   })
   @IsString()
@@ -11,10 +11,18 @@ export class BlogDto {
   title: string;
 
   @ApiProperty({
-    example: 'test content',
-    description: 'The title of the blog post',
+    example: 'content',
+    description: 'The content of the blog post',
   })
   @IsString()
   @IsNotEmpty()
   content: string;
+
+  @ApiProperty({
+    example: 'category',
+    description: 'The category of the blog post',
+  })
+  @IsString()
+  @IsNotEmpty()
+  category: string;
 }

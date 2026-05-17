@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
-import { BlogModule } from './blog/blog.module';
+import { BlogModule } from './blog/modules/blog.module';
 import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
