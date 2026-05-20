@@ -17,6 +17,12 @@ export class BlogDto {
   @IsString()
   @IsNotEmpty()
   content: string;
+  @ApiProperty({
+    description: 'The image of the blog post',
+  })
+  @IsString()
+  @IsNotEmpty()
+  image: string;
 
   @ApiProperty({
     example: 'category',
