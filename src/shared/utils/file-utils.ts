@@ -1,8 +1,8 @@
 import * as sharp from 'sharp';
 import * as mkdirp from 'mkdirp';
 import { UploadFileDto } from '../dtos/upload-file.dto';
-
-export const saveFiles = async (
+import { UploadFilesDto } from '../dtos/upload-files.dto';
+export const saveImage = async (
   file: Express.Multer.File,
   body: UploadFileDto,
 ) => {
@@ -38,5 +38,54 @@ export const saveFiles = async (
     fileName: fileName,
     originalName: file.originalname,
     size: file.size.toString() + ' ' + 'byte',
+  };
+};
+
+export const saveImages = async (
+  files: Express.Multer.File[],
+  body: UploadFilesDto,
+) => {
+  const destination = 'files/' + (body.folder || '');
+  mkdirp.sync(destination + '/main');
+  mkdirp.sync(destination + '/resized');
+  const fileInfos: Array<{
+    fileName: string;
+    originalName: string;
+    size: string;
+  }> = [];
+
+  for (const file of files) {
+    if (!file || !file.buffer || !file.originalname) {
+      throw new Error('Invalid file input');
+    }
+    const fileName =
+      new Date().toISOString().replaceAll(':', '-').replaceAll('Z', '') +
+      '-' +
+      file.originalname.split('.')[0] +
+      '.webp';
+
+    await sharp
+      .default(file.buffer)
+      .webp()
+      .toFile(destination + '/main/' + fileName);
+    await sharp
+      .default(file.buffer)
+      .resize({
+        height: body.height || 200,
+        width: body.width || 200,
+      })
+      .webp()
+      .toFile(destination + '/resized/' + fileName);
+    fileInfos.push({
+      fileName,
+      originalName: file.originalname,
+      size: (file.size ?? 0).toString() + ' byte',
+    });
+  }
+
+  return {
+    message: 'Images added successfully',
+    folderName: body.folder,
+    files: fileInfos,
   };
 };
