@@ -5,7 +5,8 @@ import { Model } from 'mongoose';
 import { BlogDto } from '../dtos/blog.dto';
 import { BlogQueryDto, Sort } from '../dtos/blog-query.dto';
 import { sortFunction } from 'src/shared/utils/sort-utils';
-import { title } from 'process';
+// import { title } from 'process';
+import { deleteImage } from 'src/shared/utils/file-utils';
 
 @Injectable()
 export class BlogService {
@@ -60,7 +61,9 @@ export class BlogService {
     });
   }
   async deleteBlog(id: string) {
-    const blog = await this.findOne(id, { __id: 1 });
+    const blog = await this.findOne(id, { __id: 1, image: 1 });
+
+    await deleteImage(blog.image, 'blog');
     await blog.deleteOne();
   }
 }

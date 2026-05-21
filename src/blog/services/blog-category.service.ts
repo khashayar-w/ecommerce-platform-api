@@ -17,11 +17,9 @@ export class BlogCategoryService {
     queryParams: BlogCategoryQueryDto,
     selectObject: Record<string, number> = { __v: 0 },
   ) {
-    const { page = 2, limit = 5, title, sort } = queryParams;
+    const { page = 1, limit = 5, title, sort } = queryParams;
     const query: any = {};
     if (title) {
-      // This regex will ignore a first leading space in the search pattern
-      // ^\s? matches an optional leading space, then the rest of the title as-is
       const safeTitle = title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       query.title = { $regex: `^\\s?${safeTitle}`, $options: 'i' };
     }
