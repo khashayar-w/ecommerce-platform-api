@@ -56,6 +56,10 @@ export class BlogService {
   }
 
   async updateBlog(id: string, body: BlogDto) {
+    const blog = await this.findOne(id, { __id: 1, image: 1 });
+    if (blog.image !== body.image) {
+      await deleteImage(blog.image, 'blog');
+    }
     return await this.blogModel.findByIdAndUpdate(id, body, {
       new: true,
     });

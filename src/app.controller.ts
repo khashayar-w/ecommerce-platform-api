@@ -1,5 +1,6 @@
 import {
   Controller,
+  Delete,
   FileTypeValidator,
   MaxFileSizeValidator,
   ParseFilePipe,
@@ -11,11 +12,12 @@ import {
 import { AppService } from './app.service';
 import { ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
 import { FileInterceptor, FilesInterceptor } from '@nestjs/platform-express';
-import { saveImage, saveImages } from './shared/utils/file-utils';
+import { deleteImage, saveImage, saveImages } from './shared/utils/file-utils';
 
 import { Body } from '@nestjs/common';
 import { UploadFileDto } from './shared/dtos/upload-file.dto';
 import { UploadFilesDto } from './shared/dtos/upload-files.dto';
+import { DeleteFileDto } from './shared/dtos/delete-file.dto';
 @ApiTags('shared')
 @Controller()
 export class AppController {
@@ -98,5 +100,10 @@ export class AppController {
     @Body() body: UploadFilesDto,
   ) {
     return saveImages(files, body);
+  }
+
+  @Delete('delete-file')
+  deleteFile(@Body() body: DeleteFileDto) {
+    return deleteImage(body.fileName, body.folder);
   }
 }

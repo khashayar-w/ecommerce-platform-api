@@ -6,6 +6,7 @@ import { BlogCategoryQueryDto } from '../dtos/blog-category-query.dto';
 import { BlogCategoryDto } from '../dtos/blog-category.dto';
 import { sortFunction } from 'src/shared/utils/sort-utils';
 import { Sort } from 'src/shared/dtos/general-query.dto';
+import { deleteImage } from 'src/shared/utils/file-utils';
 @Injectable()
 export class BlogCategoryService {
   constructor(
@@ -59,13 +60,18 @@ export class BlogCategoryService {
     return newCategory;
   }
   async updateBlogCategory(id: string, body: BlogCategoryDto) {
+    const blogCategory = await this.findOne(id, { __id: 1, image: 1 });
+    if (blogCategory.image !== body.image) {
+      await deleteImage(blogCategory.image, 'blogCategory');
+    }
     return await this.blogCategoryModel.findByIdAndUpdate(id, body, {
       new: true,
     });
   }
 
   async deleteBlogCategory(id: string) {
-    const category = await this.findOne(id, { __id: 1 });
-    await category.deleteOne();
+    const blogCategory = await this.findOne(id, { __id: 1, image: 1 });
+    await deleteImage(blogCategory.image, 'blogCategory');
+    await blogCategory.deleteOne();
   }
 }
