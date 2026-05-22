@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { ConfigurableModuleBuilder, Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
@@ -9,11 +9,26 @@ import { join } from 'path';
 import { APP_FILTER } from '@nestjs/core';
 import { LogFilter } from './shared/filters/log.filter';
 import { logSchema, Log } from './shared/schemas/log.schema';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: '.env',
+    }),
     BlogModule,
-    MongooseModule.forRoot('mongodb://localhost:27017/temp'),
+    //2 Methods for Using ENV but it better to chose what we use here(async one)
+    // The problem: environment variables (like process.env.DB_URL) are only available with the value
+    // after ConfigModule has run, but top-level "forRoot(process.env.DB_URL)" is called before configs are loaded.
+    // Solution: use async forRoot and inject ConfigService!
+    // number 1 :  MongooseModule.forRoot(process.env.DB_URL!),
+    MongooseModule.forRootAsync({
+      useFactory: () => ({
+        uri: process.env.DB_URL!,
+      }),
+    }),
+
     MongooseModule.forFeature([
       {
         name: Log.name,
@@ -35,3 +50,13 @@ import { logSchema, Log } from './shared/schemas/log.schema';
   ],
 })
 export class AppModule {}
+
+// MongooseModule.forRootAsync({
+//   inject: [ConfigModule],
+//   useFactory: () => ({
+//     uri: process.env.DB_URL!, // (the ! assures TS you know it's not undefined)
+//   }),
+// }),
+
+
+

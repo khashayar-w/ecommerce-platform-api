@@ -11,7 +11,8 @@ import {
 import { BlogDto } from '../dtos/blog.dto';
 import { BlogService } from '../services/blog.service';
 import { BlogQueryDto } from '../dtos/blog-query.dto';
-
+import { ApiHeader } from '@nestjs/swagger';
+@ApiHeader({ name: 'apikey', description: 'API KEY' })
 @Controller('blog')
 export class BlogController {
   constructor(private readonly blogService: BlogService) {}
