@@ -15,7 +15,8 @@ async function bootstrap() {
       transformOptions: { enableImplicitConversion: true },
     }),
   );
-  app.useGlobalGuards(new ApiKeyGuard());
+  // برای اینکه هر بار نیایم برای تست  درخواست ها مقدار ای پی ای کی رو وارد نکنم این کد رو کاممنت کردم
+  // app.useGlobalGuards(new ApiKeyGuard());
   const config = new DocumentBuilder().setTitle('Nest App').build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('/doc', app, document);

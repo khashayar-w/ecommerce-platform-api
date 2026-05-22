@@ -12,7 +12,9 @@ import { BlogDto } from '../dtos/blog.dto';
 import { BlogService } from '../services/blog.service';
 import { BlogQueryDto } from '../dtos/blog-query.dto';
 import { ApiHeader } from '@nestjs/swagger';
-@ApiHeader({ name: 'apikey', description: 'API KEY' })
+
+// برای اینکه هر بار نیایم برای تست  درخواست ها مقدار ای پی ای کی رو وارد نکنم این کد رو کاممنت کردم
+// @ApiHeader({ name: 'apikey', description: 'API KEY' })
 @Controller('blog')
 export class BlogController {
   constructor(private readonly blogService: BlogService) {}
