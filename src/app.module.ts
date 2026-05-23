@@ -11,6 +11,7 @@ import { LogFilter } from './shared/filters/log.filter';
 import { logSchema, Log } from './shared/schemas/log.schema';
 import { ConfigModule } from '@nestjs/config';
 import { LogInterceptor } from './shared/interceptors/log.interceptor';
+import { UserModule } from './user/user.module';
 
 @Module({
   imports: [
@@ -40,6 +41,7 @@ import { LogInterceptor } from './shared/interceptors/log.interceptor';
       rootPath: join(__dirname, '..', 'files'),
       serveRoot: '/files',
     }),
+    UserModule,
   ],
   controllers: [AppController],
   providers: [
