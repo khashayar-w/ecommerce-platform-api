@@ -3,6 +3,7 @@ import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { ValidationPipe } from '@nestjs/common';
 import { ApiKeyGuard } from './shared/guards/api-key.guard';
+import { IdPipe } from './shared/pipes/id.pipe';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -17,6 +18,7 @@ async function bootstrap() {
   );
   // برای اینکه هر بار نیایم برای تست  درخواست ها مقدار ای پی ای کی رو وارد نکنم این کد رو کاممنت کردم
   // app.useGlobalGuards(new ApiKeyGuard());
+  app.useGlobalPipes(new IdPipe());
   const config = new DocumentBuilder().setTitle('Nest App').build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('/doc', app, document);

@@ -18,6 +18,7 @@ import { Body } from '@nestjs/common';
 import { UploadFileDto } from './shared/dtos/upload-file.dto';
 import { UploadFilesDto } from './shared/dtos/upload-files.dto';
 import { DeleteFileDto } from './shared/dtos/delete-file.dto';
+import { ImagesPipe } from './shared/pipes/images.pipe';
 @ApiTags('shared')
 @Controller()
 export class AppController {
@@ -96,7 +97,7 @@ export class AppController {
   })
   @UseInterceptors(FilesInterceptor('files'))
   uploadFiles(
-    @UploadedFiles() files: Array<Express.Multer.File>,
+    @UploadedFiles(ImagesPipe) files: Array<Express.Multer.File>,
     @Body() body: UploadFilesDto,
   ) {
     return saveImages(files, body);
