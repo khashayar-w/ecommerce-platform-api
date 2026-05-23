@@ -70,8 +70,10 @@ export class BlogCategoryService {
   }
 
   async deleteBlogCategory(id: string) {
-    const blogCategory = await this.findOne(id, { __id: 1, image: 1 });
+    const blogCategory = await this.findOne(id);
     await deleteImage(blogCategory.image, 'blogCategory');
     await blogCategory.deleteOne();
+    //برای عملیات لاگ برداری که در دیتابیس ذخیزه میشود این کد پایین را اضافه کردیم که جواب ذخیره شود
+    return blogCategory;
   }
 }

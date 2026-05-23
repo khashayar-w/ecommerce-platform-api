@@ -65,9 +65,11 @@ export class BlogService {
     });
   }
   async deleteBlog(id: string) {
-    const blog = await this.findOne(id, { __id: 1, image: 1 });
+    const blog = await this.findOne(id);
 
     await deleteImage(blog.image, 'blog');
     await blog.deleteOne();
+    //برای عملیات لاگ برداری که در دیتابیس ذخیزه میشود این کد پایین را اضافه کردیم که جواب ذخیره شود
+    return blog;
   }
 }

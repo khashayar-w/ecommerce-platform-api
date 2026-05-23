@@ -7,6 +7,10 @@ export class LogDto {
   @IsNotEmpty()
   @IsString()
   content: string;
+  @ApiProperty()
+  @IsNotEmpty()
+  @IsString()
+  url: string;
 
   @ApiProperty()
   @IsNotEmpty()
