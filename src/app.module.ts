@@ -57,10 +57,3 @@ import { UserModule } from './user/user.module';
   ],
 })
 export class AppModule {}
-
-// MongooseModule.forRootAsync({
-//   inject: [ConfigModule],
-//   useFactory: () => ({
-//     uri: process.env.DB_URL!, // (the ! assures TS you know it's not undefined)
-//   }),
-// }),

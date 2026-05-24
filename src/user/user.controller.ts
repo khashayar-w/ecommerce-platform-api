@@ -3,7 +3,7 @@ import {
   Get,
   Post,
   Body,
-  Patch,
+  Put,
   Param,
   Delete,
 } from '@nestjs/common';
@@ -15,8 +15,8 @@ export class UserController {
   constructor(private readonly userService: UserService) {}
 
   @Post()
-  create(@Body() createUserDto: UserDto) {
-    return this.userService.create(createUserDto);
+  create(@Body() body: UserDto) {
+    return this.userService.create(body);
   }
 
   @Get()
@@ -26,16 +26,20 @@ export class UserController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.userService.findOne(+id);
+    return this.userService.findOne(id);
   }
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateUserDto: UserDto) {
-    return this.userService.update(+id, updateUserDto);
+  // @Patch(':id')
+  // update(@Param('id') id: string, @Body() updateUserDto: UserDto) {
+  //   return this.userService.update(+id, updateUserDto);
+  // }
+  @Put(':id')
+  update(@Param('id') id: string, @Body() body: UserDto) {
+    return this.userService.update(id, body);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.userService.remove(+id);
+    return this.userService.remove(id);
   }
 }

@@ -1,25 +1,39 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { UserDto } from './dto/user.dto';
-
+import { InjectModel } from '@nestjs/mongoose';
+import { User } from './schemas/user.schema';
+import { Model } from 'mongoose';
 @Injectable()
 export class UserService {
-  create(body: UserDto) {
-    return 'This action adds a new user';
+  constructor(
+    @InjectModel(User.name) private readonly userModel: Model<User>,
+  ) {}
+  async create(body: UserDto) {
+    const newUser = new this.userModel(body);
+    await newUser.save();
+    return newUser;
   }
 
-  findAll() {
-    return `This action returns all user`;
+  async findAll() {
+    const users = await this.userModel.find();
+    if (!users || users.length === 0) {
+      throw new NotFoundException();
+    }
+    return users;
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} user`;
+  async findOne(id: string) {
+    return await this.userModel.findOne({ _id: id });
   }
 
-  update(id: number, body: UserDto) {
-    return `This action updates a #${id} user`;
+  async update(id: string, body: UserDto) {
+    const newUser = await this.userModel.findByIdAndUpdate(id, body, {
+      new: true,
+    });
+    return newUser;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} user`;
+  async remove(id: string) {
+    return await this.userModel.findByIdAndDelete(id);
   }
 }
