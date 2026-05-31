@@ -6,22 +6,27 @@ import {
   Put,
   Param,
   Delete,
+  Query,
+  UseInterceptors,
 } from '@nestjs/common';
 import { UserService } from './user.service';
 import { UserDto } from './dto/user.dto';
-
+import { UserQueryDto } from './dto/user-query.dto';
+import { PasswordPipe } from 'src/shared/pipes/password.pipe';
+import { PasswordInterceptor } from 'src/shared/interceptors/password.interceptor';
 @Controller('user')
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
   @Post()
-  create(@Body() body: UserDto) {
+  @UseInterceptors(PasswordInterceptor)
+  create(@Body(PasswordPipe) body: UserDto) {
     return this.userService.create(body);
   }
 
   @Get()
-  findAll() {
-    return this.userService.findAll();
+  findAll(@Query() queryParams: UserQueryDto) {
+    return this.userService.findAll(queryParams);
   }
 
   @Get(':id')

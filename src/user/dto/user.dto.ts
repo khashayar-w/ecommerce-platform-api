@@ -1,5 +1,10 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsNotEmpty, IsPhoneNumber, IsString } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsPhoneNumber,
+  IsString,
+  IsStrongPassword,
+} from 'class-validator';
 
 export class UserDto {
   @ApiProperty()
@@ -14,5 +19,9 @@ export class UserDto {
   @IsString()
   @IsNotEmpty()
   @IsPhoneNumber('IR')
-  number: string;
+  mobileNumber: string;
+  @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
+  password: string;
 }

@@ -14,5 +14,6 @@ export class IdPipe implements PipeTransform {
       }
       return value;
     }
+    return value;
   }
 }

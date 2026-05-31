@@ -8,7 +8,9 @@ export class User extends Document {
   @Prop()
   lastName: string;
   @Prop()
-  number: string;
+  mobileNumber: string;
+  @Prop()
+  password: string;
 }
 
 export const userSchema = SchemaFactory.createForClass(User);
