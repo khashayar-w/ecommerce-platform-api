@@ -7,6 +7,8 @@ export const sortFunction = (sort: Sort): SortObject => {
     return { title: 1 };
   } else if (sort === Sort.CreatedAt) {
     return { createdAt: 1 };
+  } else if (sort === Sort.LastName) {
+    return { lastName: 1 };
   } else {
     return { updatedAt: -1 };
   }
