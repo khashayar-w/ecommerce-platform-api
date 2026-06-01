@@ -6,6 +6,7 @@ import { Model } from 'mongoose';
 import { UserQueryDto } from './dto/user-query.dto';
 import { sortFunction } from 'src/shared/utils/sort-utils';
 import { Sort } from 'src/shared/dtos/general-query.dto';
+import { UpdateUserDto } from './dto/user-update.dto';
 @Injectable()
 export class UserService {
   constructor(
@@ -50,7 +51,7 @@ export class UserService {
     }
   }
 
-  async update(id: string, body: UserDto) {
+  async update(id: string, body: UpdateUserDto) {
     const newUser = await this.userModel.findByIdAndUpdate(id, body, {
       new: true,
     });

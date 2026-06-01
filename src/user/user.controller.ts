@@ -3,7 +3,7 @@ import {
   Get,
   Post,
   Body,
-  Put,
+  Patch,
   Param,
   Delete,
   Query,
@@ -14,6 +14,7 @@ import { UserDto } from './dto/user.dto';
 import { UserQueryDto } from './dto/user-query.dto';
 import { PasswordPipe } from 'src/shared/pipes/password.pipe';
 import { PasswordInterceptor } from 'src/shared/interceptors/password.interceptor';
+import { UpdateUserDto } from './dto/user-update.dto';
 @Controller('user')
 export class UserController {
   constructor(private readonly userService: UserService) {}
@@ -34,12 +35,9 @@ export class UserController {
     return this.userService.findOne(id);
   }
 
-  // @Patch(':id')
-  // update(@Param('id') id: string, @Body() updateUserDto: UserDto) {
-  //   return this.userService.update(+id, updateUserDto);
-  // }
-  @Put(':id')
-  update(@Param('id') id: string, @Body() body: UserDto) {
+  @Patch(':id')
+  @UseInterceptors(PasswordInterceptor)
+  patch(@Param('id') id: string, @Body(PasswordPipe) body: UpdateUserDto) {
     return this.userService.update(id, body);
   }
 
