@@ -2,7 +2,7 @@ import {
   Controller,
   Get,
   Post,
-  Put,
+  Patch,
   Delete,
   Param,
   Body,
@@ -12,6 +12,7 @@ import { BlogDto } from '../dtos/blog.dto';
 import { BlogService } from '../services/blog.service';
 import { BlogQueryDto } from '../dtos/blog-query.dto';
 import { ApiHeader } from '@nestjs/swagger';
+import { UpdateBlogDto } from '../dtos/update-blog.dto';
 
 // برای اینکه هر بار نیایم برای تست  درخواست ها مقدار ای پی ای کی رو وارد نکنم این کد رو کاممنت کردم
 // @ApiHeader({ name: 'apikey', description: 'API KEY' })
@@ -30,8 +31,8 @@ export class BlogController {
   create(@Body() body: BlogDto): object {
     return this.blogService.createBlog(body);
   }
-  @Put(':id')
-  update(@Param('id') id: string, @Body() body: BlogDto) {
+  @Patch(':id')
+  update(@Param('id') id: string, @Body() body: UpdateBlogDto) {
     return this.blogService.updateBlog(id, body);
   }
   @Delete(':id')

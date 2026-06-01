@@ -2,15 +2,16 @@ import {
   Controller,
   Get,
   Post,
-  Put,
   Delete,
   Body,
   Query,
   Param,
+  Patch,
 } from '@nestjs/common';
 import { BlogCategoryQueryDto } from 'src/blog/dtos/blog-category-query.dto';
 import { BlogCategoryDto } from 'src/blog/dtos/blog-category.dto';
 import { BlogCategoryService } from '../services/blog-category.service';
+import { UpdateBlogCategoryDto } from '../dtos/update-blog-category.dto';
 
 @Controller('blog-category')
 export class BlogCategoryController {
@@ -30,8 +31,8 @@ export class BlogCategoryController {
     return this.blogCategoryService.createBlogCategory(Body);
   }
 
-  @Put(':id')
-  update(@Param('id') id: string, @Body() body: BlogCategoryDto) {
+  @Patch(':id')
+  update(@Param('id') id: string, @Body() body: UpdateBlogCategoryDto) {
     return this.blogCategoryService.updateBlogCategory(id, body);
   }
 
