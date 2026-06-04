@@ -7,7 +7,11 @@ export class User extends Document {
   firstName: string;
   @Prop()
   lastName: string;
-  @Prop()
+  @Prop({
+    unique: true,
+    type: String,
+    required: true,
+  })
   mobileNumber: string;
   @Prop()
   password: string;

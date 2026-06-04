@@ -8,6 +8,7 @@ import {
   Delete,
   Query,
   UseInterceptors,
+  UseGuards,
 } from '@nestjs/common';
 import { UserService } from './user.service';
 import { UserDto } from './dto/user.dto';
@@ -15,13 +16,17 @@ import { UserQueryDto } from './dto/user-query.dto';
 import { PasswordPipe } from 'src/shared/pipes/password.pipe';
 import { PasswordInterceptor } from 'src/shared/interceptors/password.interceptor';
 import { UpdateUserDto } from './dto/user-update.dto';
+import { JwtGuard } from 'src/shared/guards/jwt.guard';
+import { ApiBearerAuth } from '@nestjs/swagger';
 @Controller('user')
+@UseGuards(JwtGuard)
+@ApiBearerAuth()
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
   @Post()
   @UseInterceptors(PasswordInterceptor)
-  create(@Body(PasswordPipe) body: UserDto) {
+  create(@Body(new PasswordPipe(true)) body: UserDto) {
     return this.userService.create(body);
   }
 
@@ -37,7 +42,10 @@ export class UserController {
 
   @Patch(':id')
   @UseInterceptors(PasswordInterceptor)
-  patch(@Param('id') id: string, @Body(PasswordPipe) body: UpdateUserDto) {
+  patch(
+    @Param('id') id: string,
+    @Body(new PasswordPipe(true)) body: UpdateUserDto,
+  ) {
     return this.userService.update(id, body);
   }
 

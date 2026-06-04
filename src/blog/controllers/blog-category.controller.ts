@@ -7,13 +7,18 @@ import {
   Query,
   Param,
   Patch,
+  UseGuards,
 } from '@nestjs/common';
 import { BlogCategoryQueryDto } from 'src/blog/dtos/blog-category-query.dto';
 import { BlogCategoryDto } from 'src/blog/dtos/blog-category.dto';
 import { BlogCategoryService } from '../services/blog-category.service';
 import { UpdateBlogCategoryDto } from '../dtos/update-blog-category.dto';
+import { JwtGuard } from 'src/shared/guards/jwt.guard';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @Controller('blog-category')
+@UseGuards(JwtGuard)
+@ApiBearerAuth()
 export class BlogCategoryController {
   constructor(private readonly blogCategoryService: BlogCategoryService) {}
 

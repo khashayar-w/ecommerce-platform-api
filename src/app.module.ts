@@ -12,12 +12,17 @@ import { logSchema, Log } from './shared/schemas/log.schema';
 import { ConfigModule } from '@nestjs/config';
 import { LogInterceptor } from './shared/interceptors/log.interceptor';
 import { UserModule } from './user/user.module';
+import { JwtModule } from '@nestjs/jwt';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: '.env',
+    }),
+    JwtModule.register({
+      secret: process.env.JWT_SECRET,
+      global: true,
     }),
     BlogModule,
     //2 Methods for Using ENV but it better to chose what we use here(async one)
