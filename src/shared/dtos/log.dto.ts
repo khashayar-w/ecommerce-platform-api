@@ -1,5 +1,5 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsEnum, IsNotEmpty, IsString } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsEnum, IsNotEmpty, IsOptional, isString, IsString } from 'class-validator';
 import { LogType } from '../schemas/log.schema';
 
 export class LogDto {
@@ -16,4 +16,9 @@ export class LogDto {
   @IsNotEmpty()
   @IsEnum(LogType)
   type: LogType;
+
+  @ApiPropertyOptional()
+  @IsString()
+  @IsOptional()
+  user?: string;
 }

@@ -15,7 +15,7 @@ import { BlogQueryDto } from '../dtos/blog-query.dto';
 import { ApiBearerAuth, ApiHeader } from '@nestjs/swagger';
 import { UpdateBlogDto } from '../dtos/update-blog.dto';
 import { JwtGuard } from 'src/shared/guards/jwt.guard';
-
+import { User } from 'src/shared/decorators/user.decoratore';
 // برای اینکه هر بار نیایم برای تست  درخواست ها مقدار ای پی ای کی رو وارد نکنم این کد رو کاممنت کردم
 // @ApiHeader({ name: 'apikey', description: 'API KEY' })
 @Controller('blog')
@@ -32,8 +32,8 @@ export class BlogController {
     return this.blogService.findOne(id);
   }
   @Post()
-  create(@Body() body: BlogDto): object {
-    return this.blogService.createBlog(body);
+  create(@Body() body: BlogDto, @User() user:string): object {
+    return this.blogService.createBlog(body,user);
   }
   @Patch(':id')
   update(@Param('id') id: string, @Body() body: UpdateBlogDto) {

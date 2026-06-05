@@ -18,13 +18,14 @@ export class LogInterceptor implements NestInterceptor {
       tap(async (response) => {
         if (request.method !== 'GET') {
           // Log and do not await the promise to avoid returning a Promise in tap
-          //اگه لازم نبود منتظر ذخیره بمونمیم از روش زیر استفاده میکردیم اینجوری سرعت بالا میرفت و یوزر منتظر جواب نمیموند 
+          //اگه لازم نبود منتظر ذخیره بمونمیم از روش زیر استفاده میکردیم اینجوری سرعت بالا میرفت و یوزر منتظر جواب نمیموند
           //void this.appService.log({
           await this.appService.log({
             content: JSON.stringify(response),
             url: request.url,
             type:
               LogType[request.method as keyof typeof LogType] || LogType.Error,
+            user: request['user'] || null,
           });
         }
       }),

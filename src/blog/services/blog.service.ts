@@ -50,8 +50,8 @@ export class BlogService {
       throw new NotFoundException();
     }
   }
-  async createBlog(body: BlogDto) {
-    const newBlog = new this.blogModel(body);
+  async createBlog(body: BlogDto, user: string) {
+    const newBlog = new this.blogModel({ ...body, user: user });
     await newBlog.save();
     return newBlog;
   }
