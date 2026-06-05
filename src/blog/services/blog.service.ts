@@ -16,10 +16,23 @@ export class BlogService {
   ) {}
 
   async findAll(queryParams: BlogQueryDto, selectObject: any = { __v: 0 }) {
-    const { limit = 5, page = 1, title = '', sort } = queryParams;
+    const {
+      limit = 5,
+      page = 1,
+      title = '',
+      sort,
+      user,
+      category,
+    } = queryParams;
     const query: any = {};
     if (title) {
       query.title = { $regex: title, $options: 'i' };
+    }
+    if (user) {
+      query.user = user;
+    }
+    if (category) {
+      query.category = category;
     }
     // Provide default for 'sort' to satisfy type requirement
     const sortObject = sortFunction(sort ?? Sort.UpdatedAt);
