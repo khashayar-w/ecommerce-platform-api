@@ -15,9 +15,11 @@ import { BlogCategoryService } from '../services/blog-category.service';
 import { UpdateBlogCategoryDto } from '../dtos/update-blog-category.dto';
 import { JwtGuard } from 'src/shared/guards/jwt.guard';
 import { ApiBearerAuth } from '@nestjs/swagger';
+import { RoleGuard } from 'src/shared/guards/role.guard';
+import { Role } from 'src/user/schemas/user.schema';
 
 @Controller('blog-category')
-@UseGuards(JwtGuard)
+@UseGuards(JwtGuard, new RoleGuard([Role.Admin, Role.CopyRighter]))
 @ApiBearerAuth()
 export class BlogCategoryController {
   constructor(private readonly blogCategoryService: BlogCategoryService) {}

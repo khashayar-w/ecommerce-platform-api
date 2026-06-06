@@ -25,7 +25,7 @@ export class LogInterceptor implements NestInterceptor {
             url: request.url,
             type:
               LogType[request.method as keyof typeof LogType] || LogType.Error,
-            user: request['user'] || null,
+            user: request['user']?._id || null,
           });
         }
       }),

@@ -18,8 +18,10 @@ import { PasswordInterceptor } from 'src/shared/interceptors/password.intercepto
 import { UpdateUserDto } from './dto/user-update.dto';
 import { JwtGuard } from 'src/shared/guards/jwt.guard';
 import { ApiBearerAuth } from '@nestjs/swagger';
+import { RoleGuard } from 'src/shared/guards/role.guard';
+import { Role } from './schemas/user.schema';
 @Controller('user')
-@UseGuards(JwtGuard)
+@UseGuards(JwtGuard, new RoleGuard([Role.Admin]))
 @ApiBearerAuth()
 export class UserController {
   constructor(private readonly userService: UserService) {}

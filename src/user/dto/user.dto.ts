@@ -1,10 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
-import {
-  IsNotEmpty,
-  IsPhoneNumber,
-  IsString,
-  IsStrongPassword,
-} from 'class-validator';
+import { IsEnum, IsNotEmpty, IsPhoneNumber, IsString } from 'class-validator';
+import { Role } from '../schemas/user.schema';
 
 export class UserDto {
   @ApiProperty()
@@ -24,4 +20,9 @@ export class UserDto {
   @IsString()
   @IsNotEmpty()
   password: string;
+
+  @ApiProperty({ default: 'user' })
+  @IsNotEmpty()
+  @IsEnum(Role)
+  role: Role;
 }

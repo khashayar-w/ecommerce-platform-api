@@ -16,10 +16,12 @@ import { ApiBearerAuth, ApiHeader } from '@nestjs/swagger';
 import { UpdateBlogDto } from '../dtos/update-blog.dto';
 import { JwtGuard } from 'src/shared/guards/jwt.guard';
 import { User } from 'src/shared/decorators/user.decoratore';
+import { RoleGuard } from 'src/shared/guards/role.guard';
+import { Role } from 'src/user/schemas/user.schema';
 // برای اینکه هر بار نیایم برای تست  درخواست ها مقدار ای پی ای کی رو وارد نکنم این کد رو کاممنت کردم
 // @ApiHeader({ name: 'apikey', description: 'API KEY' })
 @Controller('blog')
-@UseGuards(JwtGuard)
+@UseGuards(JwtGuard, new RoleGuard([Role.Admin, Role.CopyRighter]))
 @ApiBearerAuth()
 export class BlogController {
   constructor(private readonly blogService: BlogService) {}

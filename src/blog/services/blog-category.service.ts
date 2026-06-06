@@ -25,7 +25,6 @@ export class BlogCategoryService {
       const safeTitle = title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       query.title = { $regex: `^\\s?${safeTitle}`, $options: 'i' };
     }
-    console.log(query.title);
     const sortObject = sortFunction(sort ?? Sort.UpdatedAt);
 
     const categories = await this.blogCategoryModel

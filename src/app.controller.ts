@@ -21,9 +21,11 @@ import { UploadFilesDto } from './shared/dtos/upload-files.dto';
 import { DeleteFileDto } from './shared/dtos/delete-file.dto';
 import { ImagesPipe } from './shared/pipes/images.pipe';
 import { JwtGuard } from './shared/guards/jwt.guard';
+import { RoleGuard } from './shared/guards/role.guard';
+import { Role } from './user/schemas/user.schema';
 @ApiTags('shared')
 @Controller()
-@UseGuards(JwtGuard)
+@UseGuards(JwtGuard, new RoleGuard([Role.Admin, Role.CopyRighter]))
 @ApiBearerAuth()
 export class AppController {
   constructor(private readonly appService: AppService) {}

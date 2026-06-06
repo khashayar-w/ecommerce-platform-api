@@ -14,7 +14,7 @@ export class PasswordPipe implements PipeTransform {
       const isValid = passwordRegex.test(value?.password);
       if (!isValid) {
         throw new BadRequestException(
-          'Password must have at least 6 character include one capital word,one number and one of these specials (!@#$%^)',
+          'Password must be at least 6 characters long and contain at least one uppercase letter, one number, and one special character (!@#$%^).',
         );
       } else {
         if (this.isNew) {
