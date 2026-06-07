@@ -17,6 +17,7 @@ import { JwtGuard } from 'src/shared/guards/jwt.guard';
 import { ApiBearerAuth } from '@nestjs/swagger';
 import { RoleGuard } from 'src/shared/guards/role.guard';
 import { Role } from 'src/user/schemas/user.schema';
+import { UrlPipe } from 'src/shared/pipes/url.pipe';
 
 @Controller('blog-category')
 @UseGuards(JwtGuard, new RoleGuard([Role.Admin, Role.CopyRighter]))
@@ -34,12 +35,12 @@ export class BlogCategoryController {
   }
 
   @Post()
-  create(@Body() Body: BlogCategoryDto) {
+  create(@Body(UrlPipe) Body: BlogCategoryDto) {
     return this.blogCategoryService.createBlogCategory(Body);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() body: UpdateBlogCategoryDto) {
+  update(@Param('id') id: string, @Body(UrlPipe) body: UpdateBlogCategoryDto) {
     return this.blogCategoryService.updateBlogCategory(id, body);
   }
 

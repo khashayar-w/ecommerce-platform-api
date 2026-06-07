@@ -8,6 +8,11 @@ export class BlogCategory extends Document {
   content: string;
   @Prop()
   image: string;
+  @Prop({
+    required: true,
+    type: String,
+  })
+  url: string;
 }
 
 export const blogCategorySchema = SchemaFactory.createForClass(BlogCategory);

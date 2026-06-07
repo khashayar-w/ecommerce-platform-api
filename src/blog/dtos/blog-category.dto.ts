@@ -23,4 +23,9 @@ export class BlogCategoryDto {
   @IsString()
   @IsNotEmpty()
   image: string;
+
+  @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
+  url: string;
 }

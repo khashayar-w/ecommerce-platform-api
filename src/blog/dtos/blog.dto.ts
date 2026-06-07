@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsNotEmpty, IsString } from 'class-validator';
+import { isNotEmpty, IsNotEmpty, IsString } from 'class-validator';
 
 export class BlogDto {
   @ApiProperty({
@@ -31,4 +31,9 @@ export class BlogDto {
   @IsString()
   @IsNotEmpty()
   category: string;
+
+  @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
+  url: string;
 }

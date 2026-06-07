@@ -18,6 +18,7 @@ import { JwtGuard } from 'src/shared/guards/jwt.guard';
 import { User } from 'src/shared/decorators/user.decoratore';
 import { RoleGuard } from 'src/shared/guards/role.guard';
 import { Role } from 'src/user/schemas/user.schema';
+import { UrlPipe } from 'src/shared/pipes/url.pipe';
 // برای اینکه هر بار نیایم برای تست  درخواست ها مقدار ای پی ای کی رو وارد نکنم این کد رو کاممنت کردم
 // @ApiHeader({ name: 'apikey', description: 'API KEY' })
 @Controller('blog')
@@ -34,11 +35,11 @@ export class BlogController {
     return this.blogService.findOne(id);
   }
   @Post()
-  create(@Body() body: BlogDto, @User() user:string): object {
-    return this.blogService.createBlog(body,user);
+  create(@Body(UrlPipe) body: BlogDto, @User() user: string): object {
+    return this.blogService.createBlog(body, user);
   }
   @Patch(':id')
-  update(@Param('id') id: string, @Body() body: UpdateBlogDto) {
+  update(@Param('id') id: string, @Body(UrlPipe) body: UpdateBlogDto) {
     return this.blogService.updateBlog(id, body);
   }
   @Delete(':id')

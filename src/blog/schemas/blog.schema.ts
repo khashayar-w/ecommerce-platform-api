@@ -22,6 +22,12 @@ export class Blog extends Document {
     required: true,
   })
   user: User;
+
+  @Prop({
+    required: true,
+    type: String,
+  })
+  url: string;
 }
 
 export const blogSchema = SchemaFactory.createForClass(Blog);

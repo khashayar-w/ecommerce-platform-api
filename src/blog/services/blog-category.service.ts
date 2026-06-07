@@ -19,11 +19,14 @@ export class BlogCategoryService {
     queryParams: BlogCategoryQueryDto,
     selectObject: Record<string, number> = { __v: 0 },
   ) {
-    const { page = 1, limit = 5, title, sort } = queryParams;
+    const { page = 1, limit = 5, title, sort, url } = queryParams;
     const query: any = {};
     if (title) {
       const safeTitle = title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       query.title = { $regex: `^\\s?${safeTitle}`, $options: 'i' };
+    }
+    if (url) {
+      query.url = { $regex: url, $options: 'i' };
     }
     const sortObject = sortFunction(sort ?? Sort.UpdatedAt);
 

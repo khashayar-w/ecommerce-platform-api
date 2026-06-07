@@ -23,6 +23,7 @@ export class BlogService {
       sort,
       user,
       category,
+      url,
     } = queryParams;
     const query: any = {};
     if (title) {
@@ -33,6 +34,9 @@ export class BlogService {
     }
     if (category) {
       query.category = category;
+    }
+    if (url) {
+      query.url = { $regex: url, $options: 'i' };
     }
     // Provide default for 'sort' to satisfy type requirement
     const sortObject = sortFunction(sort ?? Sort.UpdatedAt);
