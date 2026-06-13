@@ -9,6 +9,7 @@ import {
   blogCategorySchema,
   BlogCategory,
 } from '../schemas/blog-category.schema';
+import { SiteBlogController } from '../controllers/site-blog.controller';
 
 @Module({
   imports: [
@@ -23,7 +24,7 @@ import {
       },
     ]),
   ],
-  controllers: [BlogController, BlogCategoryController],
+  controllers: [BlogController, BlogCategoryController, SiteBlogController],
   providers: [BlogService, BlogCategoryService],
 })
 export class BlogModule {}
