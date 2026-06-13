@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { BlogCategory } from '../schemas/blog-category.schema';
 import { Model } from 'mongoose';
@@ -55,6 +59,17 @@ export class BlogCategoryService {
     } else {
       throw new NotFoundException();
     }
+  }
+
+  async findOneWithUrl(url: string, selectObject: any = { _v: 0 }) {
+    const category = await this.blogCategoryModel
+      .findOne({ url: url })
+      .select(selectObject)
+      .exec();
+    if (!category) {
+      throw new BadRequestException();
+    }
+    return category;
   }
 
   async createBlogCategory(body: BlogCategoryDto) {
