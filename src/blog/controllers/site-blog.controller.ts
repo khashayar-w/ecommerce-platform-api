@@ -33,4 +33,9 @@ export class SiteBlogController {
     );
     return { category, blogs, count };
   }
+  @Get(':url')
+  async findBlog(@Param('url') url: string) {
+    const blog = await this.blogService.findOneWithUrl(url);
+    console.log(blog);
+  }
 }
