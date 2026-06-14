@@ -36,6 +36,18 @@ export class SiteBlogController {
   @Get(':url')
   async findBlog(@Param('url') url: string) {
     const blog = await this.blogService.findOneWithUrl(url);
-    console.log(blog);
+
+    const relatedBlogs = await this.blogService.findAll(
+      {
+        category: blog.category._id.toString(),
+        exclude: [blog._id.toString()],
+      },
+      {
+        title: 1,
+        url: 1,
+        image: 1,
+      },
+    );
+    return { blog, relatedBlogs };
   }
 }

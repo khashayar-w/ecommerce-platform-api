@@ -10,17 +10,17 @@ export class GeneralQueryDto {
   @ApiPropertyOptional({ type: Number, description: 'Page number' })
   @IsOptional()
   @IsPositive()
-  page: number;
+  page?: number;
 
   @ApiPropertyOptional({ type: Number, description: 'Items per page' })
   @IsOptional()
   @IsPositive()
-  limit: number;
+  limit?: number;
 
   @ApiPropertyOptional({ type: String, description: 'Filter by blog title' })
   @IsOptional()
   @IsString()
-  title: string;
+  title?: string;
 
   @ApiPropertyOptional({ enum: Sort, description: 'Sorted by' })
   @IsOptional()

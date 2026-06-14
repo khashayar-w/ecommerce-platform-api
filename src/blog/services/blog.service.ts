@@ -23,11 +23,12 @@ export class BlogService {
     const {
       limit = 5,
       page = 1,
-      title = '',
+      title,
       sort,
       user,
       category,
       url,
+      exclude,
     } = queryParams;
     const query: any = {};
     if (title) {
@@ -41,6 +42,9 @@ export class BlogService {
     }
     if (url) {
       query.url = { $regex: url, $options: 'i' };
+    }
+    if (exclude?.length) {
+      query.__id = { $nin: exclude };
     }
     // Provide default for 'sort' to satisfy type requirement
     const sortObject = sortFunction(sort ?? Sort.UpdatedAt);
@@ -75,6 +79,7 @@ export class BlogService {
   async findOneWithUrl(url: string, selectObject: any = { _v: 0 }) {
     const blog = await this.blogModel
       .findOne({ url: url })
+      .populate('category', { title: 1 })
       .select(selectObject)
       .exec();
     if (blog) {
@@ -83,7 +88,7 @@ export class BlogService {
       throw new BadRequestException();
     }
   }
-  async createBlog(body: BlogDto, user: string ) {
+  async createBlog(body: BlogDto, user: string) {
     const newBlog = new this.blogModel({ ...body, user: user });
     await newBlog.save();
     return newBlog;

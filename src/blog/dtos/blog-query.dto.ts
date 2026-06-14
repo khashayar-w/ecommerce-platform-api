@@ -16,4 +16,7 @@ export class BlogQueryDto extends GeneralQueryDto {
   @IsOptional()
   @IsString()
   url?: string;
+
+  @IsOptional()
+  exclude?: string[];
 }
