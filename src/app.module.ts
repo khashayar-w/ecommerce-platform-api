@@ -14,6 +14,7 @@ import { LogInterceptor } from './shared/interceptors/log.interceptor';
 import { UserModule } from './user/user.module';
 import { JwtModule } from '@nestjs/jwt';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { SeoModule } from './seo/seo.module';
 
 @Module({
   imports: [
@@ -54,6 +55,7 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
       serveRoot: '/files',
     }),
     UserModule,
+    SeoModule,
   ],
   controllers: [AppController],
   providers: [
