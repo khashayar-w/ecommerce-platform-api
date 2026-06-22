@@ -1,15 +1,21 @@
 import { Sort } from '../dtos/general-query.dto';
 
-type SortObject = { [key: string]: 1 | -1 };
+// type SortObject = { [key: string]: 1 | -1 };
 
-export const sortFunction = (sort: Sort): SortObject => {
+export const sortFunction = (sort: Sort) => {
+  let sortObject: any = {};
   if (sort === Sort.Title) {
-    return { title: 1 };
-  } else if (sort === Sort.CreatedAt) {
-    return { createdAt: 1 };
+    sortObject = { title: 1 };
+  } else if (sort === Sort.UpdatedAt) {
+    sortObject = { updatedAt: 1 };
   } else if (sort === Sort.LastName) {
-    return { lastName: 1 };
+    sortObject = { lastName: 1 };
+  } else if (sort === Sort.Cheap) {
+    sortObject = { price: 1 };
+  } else if (sort === Sort.Expensive) {
+    sortObject = { price: -1 };
   } else {
-    return { updatedAt: -1 };
+    sortObject = { createdAt: -1 };
   }
+  return sortObject;
 };
