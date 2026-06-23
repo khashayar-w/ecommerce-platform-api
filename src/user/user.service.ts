@@ -47,7 +47,7 @@ export class UserService {
     return users;
   }
 
-  async findOne(id: string, selectObject: any = { _v: 0 }) {
+  async findOne(id: string, selectObject: any = { __v: 0 }) {
     const user = await this.userModel
       .findOne({ _id: id })
       .select(selectObject)
