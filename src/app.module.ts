@@ -16,6 +16,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { SeoModule } from './seo/seo.module';
 import { ProductModule } from './product/product.module';
+import { TicketModule } from './ticket/ticket.module';
 
 @Module({
   imports: [
@@ -58,6 +59,7 @@ import { ProductModule } from './product/product.module';
     UserModule,
     SeoModule,
     ProductModule,
+    TicketModule,
   ],
   controllers: [AppController],
   providers: [
