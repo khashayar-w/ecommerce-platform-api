@@ -1,10 +1,22 @@
-import { Body, Controller, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { TicketService } from '../ticket.service';
 import { User } from 'src/shared/decorators/user.decoratore';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { JwtGuard } from 'src/shared/guards/jwt.guard';
 import { NewTicketDto } from '../dtos/new-ticket.dto';
 import { TicketMessagePipe } from 'src/shared/pipes/ticket-message.pipe';
+import { BodyIdPipe } from 'src/shared/pipes/body-id.pipe';
+import { TicketQueryDto } from '../dtos/ticket-query.dto';
+import { TicketMessageDto } from '../dtos/ticket-message.dto';
+import { TicketStatus } from '../schemas/ticket.schema';
 
 @ApiTags('Panel Ticket ')
 @UseGuards(JwtGuard)
@@ -28,5 +40,27 @@ export class PanelTicketController {
       user,
     );
     return this.ticketService.findOneTicket(ticket._id.toString());
+  }
+
+  @Get()
+  findAll(@Query() queryParams: TicketQueryDto) {
+    return this.ticketService.findAll(queryParams);
+  }
+
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.ticketService.findOneTicket(id);
+  }
+
+  @Post('message')
+  createTicketMessage(
+    @Body(TicketMessagePipe, BodyIdPipe) body: TicketMessageDto,
+    @User() user: string,
+  ) {
+    return this.ticketService.createNewTicketMessage(
+      body,
+      user,
+      TicketStatus.Pending,
+    );
   }
 }

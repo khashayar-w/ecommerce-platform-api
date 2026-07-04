@@ -19,7 +19,7 @@ export class GeneralQueryDto {
   @IsPositive()
   limit?: number;
 
-  @ApiPropertyOptional({ type: String, description: 'Filter by blog title' })
+  @ApiPropertyOptional({ type: String, description: 'Filter by  title' })
   @IsOptional()
   @IsString()
   title?: string;

@@ -7,6 +7,7 @@ import {
 } from './schemas/ticket-message.schema';
 import { Ticket, ticketSchema } from './schemas/ticket.schema';
 import { MongooseModule } from '@nestjs/mongoose';
+import { TicketController } from './controllers/ticket.controller';
 
 @Module({
   imports: [
@@ -16,6 +17,6 @@ import { MongooseModule } from '@nestjs/mongoose';
     ]),
   ],
   providers: [TicketService],
-  controllers: [PanelTicketController],
+  controllers: [PanelTicketController, TicketController],
 })
 export class TicketModule {}
