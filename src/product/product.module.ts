@@ -10,6 +10,11 @@ import {
 import { ProductCategoryService } from './product-category.service';
 import { ProductCategoryController } from './controllers/product-category.controller';
 import { SiteProductController } from './controllers/site-product.controller';
+import {
+  InventoryRecord,
+  inventoryRecordSchema,
+} from './schemas/inventory-record.schema';
+import { InventoryRecordService } from './inventory-record.service';
 
 @Module({
   imports: [
@@ -22,9 +27,17 @@ import { SiteProductController } from './controllers/site-product.controller';
         name: ProductCategory.name,
         schema: ProductCategorySchema,
       },
+      {
+        name: InventoryRecord.name,
+        schema: inventoryRecordSchema,
+      },
     ]),
   ],
-  controllers: [ProductController, ProductCategoryController, SiteProductController],
-  providers: [ProductService, ProductCategoryService],
+  controllers: [
+    ProductController,
+    ProductCategoryController,
+    SiteProductController,
+  ],
+  providers: [ProductService, ProductCategoryService, InventoryRecordService],
 })
 export class ProductModule {}

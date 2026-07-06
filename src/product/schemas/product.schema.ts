@@ -11,6 +11,11 @@ export class Product extends Document {
   images: string[];
   @Prop()
   thumbnail: string;
+  @Prop({
+    required: false,
+    default: 0,
+  })
+  stock: number;
   @Prop()
   price: number;
   @Prop()

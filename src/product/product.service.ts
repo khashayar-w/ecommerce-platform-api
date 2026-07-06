@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Product } from './schemas/product.schema';
 import { Model } from 'mongoose';
@@ -8,11 +12,14 @@ import { Sort } from 'src/shared/dtos/general-query.dto';
 import { ProductDto } from './dtos/product.dto';
 import { UpdateProductDto } from './dtos/update -product.dto';
 import { deleteImage } from 'src/shared/utils/file-utils';
+import { InventoryRecordService } from './inventory-record.service';
+import { Action, EditedBy } from './schemas/inventory-record.schema';
 
 @Injectable()
 export class ProductService {
   constructor(
     @InjectModel(Product.name) private readonly productModel: Model<Product>,
+    private readonly inventoryRecordService: InventoryRecordService,
   ) {}
 
   async findAll(queryParams: ProductQueryDto, selectObject: any = { __v: 0 }) {
@@ -107,6 +114,59 @@ export class ProductService {
     }
     await product.deleteOne();
 
+    return product;
+  }
+
+  async increaseStock(
+    id: string,
+    quantity: number,
+    editedBy: EditedBy,
+    order?: string | null,
+  ) {
+    const product = await this.findOne(id);
+    const oldStock = product.stock || 0;
+    product.stock = oldStock + quantity;
+    await product.save();
+    await this.inventoryRecordService.createRecord({
+      action: Action.Add,
+      product: id,
+      quantity: quantity,
+      editedBy: editedBy,
+      order: order,
+    });
+
+    return product;
+  }
+
+  async decreaseStock(
+    id: string,
+    quantity: number,
+    editedBy: EditedBy,
+    order?: string | null,
+  ) {
+    const product = await this.findOne(id);
+
+    const oldStock = product.stock || 0;
+    if (oldStock === 0) {
+      throw new BadRequestException(
+        'Insufficient stock: cannot decrease because the product is out of stock.',
+      );
+    }
+
+    if (oldStock < quantity) {
+      throw new BadRequestException(
+        'Insufficient stock: cannot decrease by the requested quantity.',
+      );
+    }
+    product.stock = oldStock - quantity;
+    await product.save();
+    await this.inventoryRecordService.createRecord({
+      action: Action.Remove,
+      product: id,
+      quantity: quantity,
+      editedBy: editedBy,
+      order: order,
+    });
     return product;
   }
 }

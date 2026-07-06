@@ -18,16 +18,27 @@ import { JwtGuard } from 'src/shared/guards/jwt.guard';
 import { RoleGuard } from 'src/shared/guards/role.guard';
 import { Role } from 'src/user/schemas/user.schema';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { StockDto } from '../dtos/stock.dto';
+import { EditedBy } from '../schemas/inventory-record.schema';
+import { InventoryRecordService } from '../inventory-record.service';
+import { InventoryRecordQueryDto } from '../dtos/inventory-record-query.dto';
 @ApiTags('Product')
 @UseGuards(JwtGuard, new RoleGuard([Role.Admin, Role.CopyRighter]))
 @ApiBearerAuth()
 @Controller('product')
 export class ProductController {
-  constructor(private readonly productService: ProductService) {}
+  constructor(
+    private readonly productService: ProductService,
+    private readonly inventoryRecordService: InventoryRecordService,
+  ) {}
 
   @Get()
   findAll(@Query() queryParams: ProductQueryDto) {
     return this.productService.findAll(queryParams);
+  }
+  @Get('inventory-record')
+  findAllInventoryRecords(@Query() queryParams: InventoryRecordQueryDto) {
+    return this.inventoryRecordService.findAll(queryParams);
   }
 
   @Get(':id')
@@ -46,6 +57,24 @@ export class ProductController {
     @Body(UrlPipe) body: UpdateProductDto,
   ) {
     return this.productService.update(id, body);
+  }
+
+  @Patch('increase-stock')
+  increaseStock(@Body() body: StockDto) {
+    return this.productService.increaseStock(
+      body.id,
+      body.quantity,
+      EditedBy.Admin,
+    );
+  }
+
+  @Patch('decrease-stock')
+  decreaseStock(@Body() body: StockDto) {
+    return this.productService.decreaseStock(
+      body.id,
+      body.quantity,
+      EditedBy.Admin,
+    );
   }
 
   @Delete(':id')
