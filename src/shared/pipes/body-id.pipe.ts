@@ -4,17 +4,27 @@ import {
   Injectable,
   PipeTransform,
 } from '@nestjs/common';
-import { TicketMessageDto } from 'src/ticket/dtos/ticket-message.dto';
 import { isValidObjectId } from 'mongoose';
 @Injectable()
 export class BodyIdPipe implements PipeTransform {
-  transform(value: TicketMessageDto, metadata: ArgumentMetadata) {
-    if (metadata.type == 'body') {
-      if (!isValidObjectId(value.ticket)) {
-        throw new BadRequestException('فرمت صحیح نیست');
+  constructor(private readonly items: string[]) {}
+  transform(value: any, metadata: ArgumentMetadata) {
+    const errorItems: string[] = [];
+
+    for (const item of this.items) {
+      if (value[item]) {
+        if (!isValidObjectId(value[item])) {
+          errorItems.push(item);
+        }
       }
+    }
+
+    if (errorItems.length) {
+      throw new BadRequestException(
+        `Invalid or missing id(s) in fields: ${errorItems.join(', ')}`,
+      );
+    } else {
       return value;
     }
-    return value;
   }
 }

@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiPermanentRedirectResponse, ApiProperty } from '@nestjs/swagger';
 import { IsArray, IsNotEmpty, IsNumber, IsString } from 'class-validator';
 
 export class ProductDto {
@@ -13,7 +13,6 @@ export class ProductDto {
   content: string;
 
   @ApiProperty()
-  @IsString()
   @IsNotEmpty()
   @IsArray()
   images: string[];
@@ -32,6 +31,11 @@ export class ProductDto {
   @IsNumber()
   @IsNotEmpty()
   discount: number;
+
+  @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
+  category: string
 
   @ApiProperty()
   @IsString()

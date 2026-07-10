@@ -39,7 +39,7 @@ export class TicketController {
 
   @Post('message')
   createTicketMessage(
-    @Body(TicketMessagePipe, BodyIdPipe) body: TicketMessageDto,
+    @Body(TicketMessagePipe, new BodyIdPipe(['ticket'])) body: TicketMessageDto,
     @User() user: string,
   ) {
     return this.ticketService.createNewTicketMessage(
