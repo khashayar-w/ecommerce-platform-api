@@ -39,5 +39,6 @@ import { InventoryRecordService } from './inventory-record.service';
     SiteProductController,
   ],
   providers: [ProductService, ProductCategoryService, InventoryRecordService],
+  exports: [ProductService],
 })
 export class ProductModule {}
