@@ -149,7 +149,7 @@ export class ProductService {
     const oldStock = product.stock || 0;
     if (oldStock === 0) {
       throw new BadRequestException(
-        'Insufficient stock: cannot decrease because the product is out of stock.',
+        `Insufficient stock: cannot decrease because the product:${product?.title} is out of stock.`,
       );
     }
 
