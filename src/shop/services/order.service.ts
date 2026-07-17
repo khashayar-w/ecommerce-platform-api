@@ -6,13 +6,16 @@ import {
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { OrderItem } from '../schemas/order-item.schema';
-import { Order } from '../schemas/order.schema';
+import { Order, OrderStatus } from '../schemas/order.schema';
 import { CartService } from './cart.service';
 import { CreateOrderDto } from '../dtos/order.dto';
 import { ProductService } from 'src/product/product.service';
 import { ShippingService } from './shipping.service';
 import axios from 'axios';
 import { EditedBy } from 'src/product/schemas/inventory-record.schema';
+import { OrderQueryDto } from '../dtos/order-query.dto';
+import { Sort } from 'src/shared/dtos/general-query.dto';
+import { sortFunction } from 'src/shared/utils/sort-utils';
 
 @Injectable()
 export class OrderService {
@@ -24,6 +27,67 @@ export class OrderService {
     private readonly shippingService: ShippingService,
     private readonly productService: ProductService,
   ) {}
+
+  async findAll(queryParams: OrderQueryDto, selectObject: any = { __v: 0 }) {
+    const { limit = 5, page = 1, sort, user, status } = queryParams;
+
+    const query: any = {};
+
+    if (user) {
+      query.user = user;
+    }
+    if (status) {
+      query.status = status;
+    }
+
+    const sortObject = sortFunction(sort ?? Sort.UpdatedAt);
+
+    const orders = await this.orderModel
+      .find(query)
+      .sort(sortObject)
+      .select(selectObject)
+      .skip(page - 1)
+      .limit(limit)
+      .exec();
+
+    const count = await this.orderModel.countDocuments(query);
+
+    return { count, orders };
+  }
+
+  async getOrderDetails(id: string) {
+    const order = await this.orderModel
+      .findOne({ _id: id })
+      .populate('address', { content: 1 })
+      .populate('shipping', { title: 1 })
+      .populate('user', { firstName: 1, lastName: 1, mobileNumber: 1 })
+      .exec();
+
+    const items = await this.findOrderItems(id);
+    if (order) {
+      return { order, items };
+    } else {
+      throw new NotFoundException();
+    }
+  }
+
+  async changeOrderStatus(id: string, status: OrderStatus) {
+    const order = await this.findOneOrder(id);
+    order.status = status;
+    if (status === OrderStatus.Canceled) {
+      const items = await this.findOrderItems(order._id.toString());
+
+      for (const item of items) {
+        await this.productService.increaseStock(
+          item.product._id.toString(),
+          item.quantity,
+          EditedBy.Order,
+          order._id.toString(),
+        );
+      }
+    }
+    await order.save();
+  }
 
   async findCart(id: string) {
     return await this.cartService.findCart(id);
@@ -108,7 +172,7 @@ export class OrderService {
     };
 
     const response = await axios.post(process.env.BANK_VERIFY_URL!, bankData);
-    return response?.data?.data
+    return response?.data?.data;
   }
   async createPaymentRequest(finalPrice: number) {
     const bankData = {
@@ -119,5 +183,14 @@ export class OrderService {
     };
     const response = await axios.post(process.env.BANK_URL!, bankData);
     return response?.data?.data;
+  }
+
+  async findOrderItems(id: string) {
+    const items = await this.orderItemModel
+      .find({ order: id })
+      .populate('product', { title: 1, thumbnail: 1 })
+      .exec();
+
+    return items;
   }
 }

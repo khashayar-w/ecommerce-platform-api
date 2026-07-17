@@ -13,6 +13,8 @@ import { OrderItem, orderItemSchema } from './schemas/order-item.schema';
 import { SiteOrderController } from './controllers/site-order.controller';
 import { OrderService } from './services/order.service';
 import { ProductModule } from 'src/product/product.module';
+import { OrderController } from './controllers/order.controller';
+import { PanelOrderController } from './controllers/panel-order.controller';
 
 @Module({
   imports: [
@@ -45,6 +47,8 @@ import { ProductModule } from 'src/product/product.module';
     ShippingController,
     SiteShippingController,
     SiteOrderController,
+    OrderController,
+    PanelOrderController,
   ],
   providers: [CartService, ShippingService, OrderService],
 })
