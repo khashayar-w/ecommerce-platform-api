@@ -164,15 +164,24 @@ export class OrderService {
   }
 
   async checkOrder(id: string) {
-    const order = await this.findOneOrder(id);
-    const bankData = {
-      merchant_id: process.env.MERCHANT_ID,
-      amount: order.finalPrice * 10,
-      authority: order.refId,
-    };
+    try {
+      const order = await this.findOneOrder(id);
+      const bankData = {
+        merchant_id: process.env.MERCHANT_ID,
+        amount: order.finalPrice * 10,
+        authority: order.refId,
+      };
 
-    const response = await axios.post(process.env.BANK_VERIFY_URL!, bankData);
-    return response?.data?.data;
+      const response = await axios.post(process.env.BANK_VERIFY_URL!, bankData);
+      const status = response?.data?.data?.status;
+      if (status === 100 || status === 101) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (error) {
+      return false;
+    }
   }
   async createPaymentRequest(finalPrice: number) {
     const bankData = {

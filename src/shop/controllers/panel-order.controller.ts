@@ -8,7 +8,7 @@ import { OrderQueryDto } from '../dtos/order-query.dto';
 @ApiTags('Pane Order')
 @UseGuards(JwtGuard, new RoleGuard([Role.User]))
 @ApiBearerAuth()
-@Controller('panel-order')
+@Controller('panel/order')
 export class PanelOrderController {
   constructor(private readonly orderService: OrderService) {}
 

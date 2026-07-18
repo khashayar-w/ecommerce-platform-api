@@ -18,6 +18,7 @@ import { SeoModule } from './seo/seo.module';
 import { ProductModule } from './product/product.module';
 import { TicketModule } from './ticket/ticket.module';
 import { ShopModule } from './shop/shop.module';
+import { CommentModule } from './comment/comment.module';
 
 @Module({
   imports: [
@@ -62,6 +63,7 @@ import { ShopModule } from './shop/shop.module';
     ProductModule,
     TicketModule,
     ShopModule,
+    CommentModule,
   ],
   controllers: [AppController],
   providers: [

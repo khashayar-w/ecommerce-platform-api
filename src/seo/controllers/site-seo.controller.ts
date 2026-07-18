@@ -4,7 +4,7 @@ import { SeoService } from '../services/seo.service';
 import { UrlPipe } from 'src/shared/pipes/url.pipe';
 import { SeoQueryDto } from 'src/blog/schemas/seo-query.dto';
 @ApiTags('Public Seo')
-@Controller('site-seo')
+@Controller('site/seo')
 export class SiteSeoController {
   constructor(private readonly seoService: SeoService) {}
   @Get()

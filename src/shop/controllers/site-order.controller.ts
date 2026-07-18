@@ -19,7 +19,7 @@ import { OrderStatus } from '../schemas/order.schema';
 import { CartService } from '../services/cart.service';
 @UseGuards(JwtGuard)
 @ApiBearerAuth()
-@Controller('site-order')
+@Controller('site/order')
 export class SiteOrderController {
   constructor(
     private readonly orderService: OrderService,
@@ -41,7 +41,7 @@ export class SiteOrderController {
       const bankResponse = await this.orderService.checkOrder(
         order._id.toString(),
       );
-      if (bankResponse.status === 101) {
+      if (bankResponse) {
         order.status = OrderStatus.Paid;
         await this.cartService.removeCartAndItems(order.cart.toString());
       } else {
